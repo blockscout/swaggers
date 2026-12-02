@@ -3438,6 +3438,7 @@ components:
           public_tags: []
           reputation: ok
           watchlist_names: []
+        is_burn_address: false
         token_id:
         value: '19474530513868000'
       properties:
@@ -3537,12 +3538,19 @@ components:
           type: object
           x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.Address
           x-validate:
+        is_burn_address:
+          description: Whether `address` is the zero address (`0x0000000000000000000000000000000000000000`) or the dead address (`0x000000000000000000000000000000000000dEaD`), whatever the token type. For ERC-20 and ERC-8056 tokens only, `/api/v2/tokens/{address_hash}` reports their balances as `burned_supply`. The zero address is listed for those tokens only, and is not counted in `holders_count`.
+          nullable: false
+          type: boolean
+          x-struct:
+          x-validate:
         token_id:
           $ref: '#/components/schemas/IntegerStringNullable'
         value:
           $ref: '#/components/schemas/IntegerStringNullable'
       required:
         - address
+        - is_burn_address
         - token_id
         - value
       title: TokenHolderResponse
@@ -6126,6 +6134,185 @@ components:
       title: SearchResultItem
       type: object
       x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.Search.Result.Item
+      x-validate:
+    TokenDetailResponse:
+      additionalProperties: false
+      description: Token response
+      properties:
+        address_hash:
+          $ref: '#/components/schemas/AddressHash'
+        bridge_type:
+          description: Type of bridge used for this bridged token
+          enum:
+            - omni
+            - amb
+          nullable: true
+          type: string
+          x-struct:
+          x-validate:
+        burn_address_balances:
+          description: Indexed balances of the zero address (`0x0000000000000000000000000000000000000000`) and the dead address (`0x000000000000000000000000000000000000dEaD`). An address is left out while its balance after its latest transfer is not fetched yet. `null` when neither is listed or the token is not ERC-20 or ERC-8056.
+          items:
+            additionalProperties: false
+            nullable: false
+            properties:
+              address_hash:
+                $ref: '#/components/schemas/AddressHash'
+              value:
+                description: Raw balance held by `address_hash`.
+                nullable: false
+                pattern: ^-?([1-9][0-9]*|0)$
+                type: string
+                x-struct:
+                x-validate:
+            required:
+              - address_hash
+              - value
+            type: object
+            x-struct:
+            x-validate:
+          nullable: true
+          type: array
+          x-struct:
+          x-validate:
+        burned_supply:
+          description: 'Sum of `burn_address_balances`: tokens sent to a burn address that are still counted in `total_supply`. `null` until both burn addresses are listed in `burn_address_balances`, for instance while they are being backfilled for a token indexed earlier, so a partial sum is never reported. Tokens destroyed by the contract itself already lowered `total_supply` and are not part of it. This assumes, as standard ERC-20 implementations do, that a burn lowering `total_supply` does not also credit a burn address balance. Raw, like `total_supply`: an ERC-8056 token takes the same `ui_multiplier` to display it.'
+          nullable: true
+          pattern: ^-?([1-9][0-9]*|0)$
+          type: string
+          x-struct:
+          x-validate:
+        calculated_circulating_supply:
+          description: Circulating supply from indexed on-chain data, `total_supply - burned_supply`, in raw units, at the block at which `total_supply` was last read (the latest indexed block at the time of the read). A burn address balance is updated at every transfer that touches the address, and every mint or burn touches the zero address. The value is therefore `null` while either burn address had a transfer after that block, until `total_supply` is refreshed (requesting this endpoint schedules the refresh), and when the block of `total_supply` is unknown. It assumes the token balances of the blocks up to that block are imported; with asynchronous token balance import, a burn address transfer in the latest blocks can be missed until it is imported. Also `null` when `burned_supply` or `total_supply` is `null`, or when `burned_supply` exceeds `total_supply`. Unrelated to `circulating_supply`, which comes from the price source in that source's units and with its own method (it may also leave out treasury, locked or vesting balances); `circulating_market_cap` is based on the price source only.
+          nullable: true
+          pattern: ^-?([1-9][0-9]*|0)$
+          type: string
+          x-struct:
+          x-validate:
+        circulating_market_cap:
+          description: 'Market capitalisation as reported by the price source. A fiat figure: never scaled.'
+          nullable: true
+          pattern: ^([1-9][0-9]*|0)(\.[0-9]+)?$
+          type: string
+          x-struct:
+          x-validate:
+        circulating_supply:
+          description: Circulating supply as reported by the price source, in whichever unit that source uses. Not scaled, since the base cannot be told.
+          nullable: true
+          pattern: ^([1-9][0-9]*|0)(\.[0-9]+)?$
+          type: string
+          x-struct:
+          x-validate:
+        decimals:
+          $ref: '#/components/schemas/IntegerStringNullable'
+        exchange_rate:
+          description: Price of one displayed unit of the token. For an ERC-8056 token that is the UI amount, the one that trades, so a fiat value is `raw_amount * ui_multiplier / 1e18 / 10 ^ decimals * exchange_rate`.
+          nullable: true
+          pattern: ^([1-9][0-9]*|0)(\.[0-9]+)?$
+          type: string
+          x-struct:
+          x-validate:
+        foreign_address:
+          nullable: true
+          pattern: ^0x([A-Fa-f0-9]{40})$
+          type: string
+          x-struct:
+          x-validate:
+        holders_count:
+          $ref: '#/components/schemas/IntegerStringNullable'
+        icon_url:
+          $ref: '#/components/schemas/URLNullable'
+        name:
+          nullable: true
+          type: string
+          x-struct:
+          x-validate:
+        new_ui_multiplier:
+          description: ERC-8056 multiplier scheduled to replace `ui_multiplier` at `ui_multiplier_effective_at`.
+          nullable: true
+          pattern: ^-?([1-9][0-9]*|0)$
+          type: string
+          x-struct:
+          x-validate:
+        origin_chain_id:
+          $ref: '#/components/schemas/IntegerStringNullable'
+        reputation:
+          description: Reputation of the token
+          enum:
+            - ok
+            - scam
+          nullable: true
+          type: string
+          x-struct:
+          x-validate:
+        symbol:
+          nullable: true
+          type: string
+          x-struct:
+          x-validate:
+        total_supply:
+          description: Raw `totalSupply()` of the contract. ERC-8056 leaves it unscaled, so displaying it takes the same `ui_multiplier` as any other raw amount.
+          nullable: true
+          pattern: ^-?([1-9][0-9]*|0)$
+          type: string
+          x-struct:
+          x-validate:
+        type:
+          allOf:
+            - $ref: '#/components/schemas/TokenType'
+          nullable: true
+          x-struct:
+          x-validate:
+        ui_multiplier:
+          description: ERC-8056 multiplier in effect at the time of the request, with 18 decimals of precision.
+          nullable: true
+          pattern: ^-?([1-9][0-9]*|0)$
+          type: string
+          x-struct:
+          x-validate:
+        ui_multiplier_effective_at:
+          description: Moment `new_ui_multiplier` takes effect.
+          format: date-time
+          nullable: true
+          type: string
+          x-struct:
+          x-validate:
+        volume_24h:
+          $ref: '#/components/schemas/FloatStringNullable'
+        zilliqa:
+          additionalProperties: false
+          nullable: false
+          properties:
+            zrc2_address_hash:
+              $ref: '#/components/schemas/AddressHashNullable'
+          required:
+            - zrc2_address_hash
+          type: object
+          x-struct:
+          x-validate:
+      required:
+        - address_hash
+        - symbol
+        - name
+        - decimals
+        - type
+        - holders_count
+        - exchange_rate
+        - volume_24h
+        - total_supply
+        - icon_url
+        - circulating_market_cap
+        - circulating_supply
+        - reputation
+        - ui_multiplier
+        - new_ui_multiplier
+        - ui_multiplier_effective_at
+        - burn_address_balances
+        - burned_supply
+        - calculated_circulating_supply
+      title: TokenDetailResponse
+      type: object
+      x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.Token
       x-validate:
     AdvancedFilterCsvExportError:
       additionalProperties: false
@@ -9321,7 +9508,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TokenResponse'
+                $ref: '#/components/schemas/TokenDetailResponse'
           description: Detailed information about the specified token.
         '404':
           content:
