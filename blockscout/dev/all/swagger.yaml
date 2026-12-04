@@ -19440,6 +19440,14 @@ paths:
                     type: string
                     x-struct: null
                     x-validate: null
+                  transaction_broadcast_type:
+                    description: 'What the instance pushes about new transactions over websocket: `count` - only their number (`transactions:new_transaction` and `transactions:new_pending_transaction` topics), `transaction` - also the transactions themselves (`transactions:new_transaction_feed` and `transactions:new_pending_transaction_feed` topics).'
+                    enum:
+                      - count
+                      - transaction
+                    type: string
+                    x-struct: null
+                    x-validate: null
                 type: object
                 x-struct: null
                 x-validate: null
