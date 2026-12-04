@@ -5047,10 +5047,14 @@ components:
           type: string
           x-struct:
           x-validate:
+        exchange_rate:
+          $ref: '#/components/schemas/FloatStringNullable'
         fee:
           $ref: '#/components/schemas/IntegerString'
         hash:
           $ref: '#/components/schemas/FullHash'
+        historic_exchange_rate:
+          $ref: '#/components/schemas/FloatStringNullable'
         status:
           nullable: false
           type: boolean
@@ -5070,6 +5074,8 @@ components:
         - status
         - fee
         - timestamp
+        - exchange_rate
+        - historic_exchange_rate
       title: UserOperationInList
       type: object
       x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.Proxy.AccountAbstraction.UserOperationInList
@@ -6972,6 +6978,8 @@ components:
           x-validate:
         max_fee_per_gas:
           $ref: '#/components/schemas/IntegerString'
+        historic_exchange_rate:
+          $ref: '#/components/schemas/FloatStringNullable'
         transaction_hash:
           $ref: '#/components/schemas/FullHash'
         pre_verification_gas:
@@ -7009,6 +7017,8 @@ components:
           $ref: '#/components/schemas/IntegerString'
         execute_target:
           $ref: '#/components/schemas/AddressNullable'
+        exchange_rate:
+          $ref: '#/components/schemas/FloatStringNullable'
         user_logs_count:
           nullable: false
           type: integer
@@ -7110,6 +7120,8 @@ components:
         - fee
         - consensus
         - timestamp
+        - exchange_rate
+        - historic_exchange_rate
         - execute_target
         - execute_call_data
         - decoded_call_data
