@@ -3848,6 +3848,19 @@ components:
       type: object
       x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.CoinBalance
       x-validate:
+    InternalServerErrorResponse:
+      description: Response returned when the request fails on the server, e.g. when the node fails to give the data
+      properties:
+        message:
+          description: Error message indicating why the request failed
+          example: Failed to fetch internal transactions of block 22133247 from the node
+          type: string
+          x-struct:
+          x-validate:
+      title: InternalServerErrorResponse
+      type: object
+      x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.ErrorResponses.InternalServerErrorResponse
+      x-validate:
     WatchlistName:
       additionalProperties: false
       description: Watchlist name struct
@@ -9807,6 +9820,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/JsonErrorResponse'
           description: Unprocessable Entity
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerErrorResponse'
+          description: Internal Server Error
       summary: List all internal transactions involving a specific address
       tags:
         - addresses
@@ -10015,6 +10034,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/JsonErrorResponse'
           description: Unprocessable Entity
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerErrorResponse'
+          description: Internal Server Error
       summary: List internal transactions generated during smart contract execution
       tags:
         - internal-transactions
@@ -12510,6 +12535,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/JsonErrorResponse'
           description: Unprocessable Entity
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerErrorResponse'
+          description: Internal Server Error
       summary: Get on-chain state changes caused by a specific transaction
       tags:
         - transactions
