@@ -1818,6 +1818,7 @@ components:
         - resolved_delegate_proxy
         - erc7760
         - minimal_proxy
+        - erc8167
       nullable: true
       title: ProxyType
       type: string
