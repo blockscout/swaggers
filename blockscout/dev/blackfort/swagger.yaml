@@ -772,6 +772,168 @@ components:
       type: object
       x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.Search.Results
       x-validate:
+    SmartContractVerificationConfig:
+      additionalProperties: false
+      description: Options the instance accepts in smart-contract verification requests.
+      properties:
+        is_rust_verifier_microservice_enabled:
+          description: Whether verification goes through the smart-contract verifier microservice.
+          type: boolean
+          x-struct:
+          x-validate:
+        license_types:
+          additionalProperties: false
+          description: Supported license types, mapping each license name to the numeric identifier accepted in verification requests.
+          properties:
+            apache_2_0:
+              type: integer
+              x-struct:
+              x-validate:
+            bsd_2_clause:
+              type: integer
+              x-struct:
+              x-validate:
+            bsd_3_clause:
+              type: integer
+              x-struct:
+              x-validate:
+            bsl_1_1:
+              type: integer
+              x-struct:
+              x-validate:
+            gnu_agpl_v3:
+              type: integer
+              x-struct:
+              x-validate:
+            gnu_gpl_v2:
+              type: integer
+              x-struct:
+              x-validate:
+            gnu_gpl_v3:
+              type: integer
+              x-struct:
+              x-validate:
+            gnu_lgpl_v2_1:
+              type: integer
+              x-struct:
+              x-validate:
+            gnu_lgpl_v3:
+              type: integer
+              x-struct:
+              x-validate:
+            mit:
+              type: integer
+              x-struct:
+              x-validate:
+            mpl_2_0:
+              type: integer
+              x-struct:
+              x-validate:
+            none:
+              type: integer
+              x-struct:
+              x-validate:
+            osl_3_0:
+              type: integer
+              x-struct:
+              x-validate:
+            unlicense:
+              type: integer
+              x-struct:
+              x-validate:
+          required:
+            - none
+            - unlicense
+            - mit
+            - gnu_gpl_v2
+            - gnu_gpl_v3
+            - gnu_lgpl_v2_1
+            - gnu_lgpl_v3
+            - bsd_2_clause
+            - bsd_3_clause
+            - mpl_2_0
+            - osl_3_0
+            - apache_2_0
+            - gnu_agpl_v3
+            - bsl_1_1
+          type: object
+          x-struct:
+          x-validate:
+        solidity_compiler_versions:
+          description: Solidity compiler versions available for verification.
+          items:
+            type: string
+            x-struct:
+            x-validate:
+          type: array
+          x-struct:
+          x-validate:
+        solidity_evm_versions:
+          description: EVM versions accepted for Solidity contracts.
+          items:
+            type: string
+            x-struct:
+            x-validate:
+          type: array
+          x-struct:
+          x-validate:
+        stylus_compiler_versions:
+          description: Stylus compiler versions available for verification. Present only when Stylus verification is enabled on the instance.
+          items:
+            type: string
+            x-struct:
+            x-validate:
+          type: array
+          x-struct:
+          x-validate:
+        verification_options:
+          description: Verification methods enabled on the instance. Each value is the last path segment of the matching `/v2/smart-contracts/{address_hash}/verification/via/{method}` endpoint.
+          items:
+            enum:
+              - flattened-code
+              - standard-input
+              - vyper-code
+              - sourcify
+              - multi-part
+              - vyper-multi-part
+              - vyper-standard-input
+              - stylus-github-repository
+            type: string
+            x-struct:
+            x-validate:
+          type: array
+          x-struct:
+          x-validate:
+        vyper_compiler_versions:
+          description: Vyper compiler versions available for verification.
+          items:
+            type: string
+            x-struct:
+            x-validate:
+          type: array
+          x-struct:
+          x-validate:
+        vyper_evm_versions:
+          description: EVM versions accepted for Vyper contracts.
+          items:
+            type: string
+            x-struct:
+            x-validate:
+          type: array
+          x-struct:
+          x-validate:
+      required:
+        - solidity_evm_versions
+        - solidity_compiler_versions
+        - vyper_evm_versions
+        - vyper_compiler_versions
+        - verification_options
+        - is_rust_verifier_microservice_enabled
+        - license_types
+      title: SmartContractVerificationConfig
+      type: object
+      x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.SmartContract.VerificationConfig
+      x-validate:
     StateChange:
       additionalProperties: false
       properties:
@@ -3751,6 +3913,34 @@ components:
       type: object
       x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.CoinBalance
       x-validate:
+    BlackfortValidatorsCounters:
+      additionalProperties: false
+      description: Aggregate counters describing the Blackfort chain validator set.
+      example:
+        new_validators_count_24h: '2'
+        validators_count: '9'
+      properties:
+        new_validators_count_24h:
+          description: Number of validators that joined the set within the last 24 hours.
+          nullable: false
+          pattern: ^([1-9][0-9]*|0)$
+          type: string
+          x-struct:
+          x-validate:
+        validators_count:
+          description: Total number of validators known on the Blackfort chain.
+          nullable: false
+          pattern: ^([1-9][0-9]*|0)$
+          type: string
+          x-struct:
+          x-validate:
+      required:
+        - validators_count
+        - new_validators_count_24h
+      title: BlackfortValidatorsCounters
+      type: object
+      x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.Blackfort.Counters
+      x-validate:
     InternalServerErrorResponse:
       description: Response returned when the request fails on the server, e.g. when the node fails to give the data
       properties:
@@ -5555,6 +5745,79 @@ components:
       title: AdvancedFilterCsvExportAccepted
       type: object
       x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.AdvancedFilter.CsvExportAccepted
+      x-validate:
+    BlackfortValidator:
+      additionalProperties: false
+      description: Validator on the Blackfort chain. The staking and slashing details are taken from the Blackfort validators service.
+      properties:
+        address:
+          $ref: '#/components/schemas/Address'
+        commission:
+          description: Commission rate charged by the validator, in hundredths of a percent (`500` is 5%).
+          minimum: 0
+          nullable: true
+          type: integer
+          x-struct:
+          x-validate:
+        delegated_amount:
+          description: Amount delegated to the validator by other accounts, in the smallest unit of the native coin.
+          nullable: true
+          pattern: ^([1-9][0-9]*|0)$
+          type: string
+          x-struct:
+          x-validate:
+        name:
+          description: Display name of the validator.
+          nullable: true
+          type: string
+          x-struct:
+          x-validate:
+        self_bonded_amount:
+          description: Amount staked by the validator itself, in the smallest unit of the native coin.
+          nullable: true
+          pattern: ^([1-9][0-9]*|0)$
+          type: string
+          x-struct:
+          x-validate:
+        slashing_status:
+          additionalProperties: false
+          description: Slashing state of the validator.
+          properties:
+            block_number:
+              description: Number of the block the validator was slashed at.
+              minimum: 0
+              nullable: true
+              type: integer
+              x-struct:
+              x-validate:
+            multiplier:
+              description: Slashing multiplier applied to the validator.
+              nullable: true
+              type: integer
+              x-struct:
+              x-validate:
+            slashed:
+              description: Whether the validator has been slashed.
+              type: boolean
+              x-struct:
+              x-validate:
+          required:
+            - slashed
+            - block_number
+            - multiplier
+          type: object
+          x-struct:
+          x-validate:
+      required:
+        - address
+        - name
+        - commission
+        - self_bonded_amount
+        - delegated_amount
+        - slashing_status
+      title: BlackfortValidator
+      type: object
+      x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.Blackfort.Validator
       x-validate:
     BeaconWithdrawal:
       additionalProperties: false
@@ -8470,6 +8733,44 @@ paths:
       summary: List of top wallet factories
       tags:
         - account-abstraction
+  /api/v2/validators/blackfort/counters:
+    get:
+      callbacks: {}
+      description: Retrieves aggregate counters for the Blackfort chain validator set.
+      operationId: BlockScoutWeb.API.V2.ValidatorController.blackfort_validators_counters
+      parameters:
+        - description: API key for rate limiting or for sensitive endpoints
+          in: query
+          name: apikey
+          required: false
+          schema:
+            type: string
+            x-struct:
+            x-validate:
+        - description: Secret key for getting access to restricted resources
+          in: query
+          name: key
+          required: false
+          schema:
+            type: string
+            x-struct:
+            x-validate:
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlackfortValidatorsCounters'
+          description: Blackfort validators counters.
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JsonErrorResponse'
+          description: Unprocessable Entity
+      summary: Get Blackfort validators counters.
+      tags:
+        - blackfort
   /api/v2/withdrawals/counters:
     get:
       callbacks: {}
@@ -11951,6 +12252,101 @@ paths:
       summary: List internal transactions in a specific block
       tags:
         - blocks
+  /api/v2/validators/blackfort:
+    get:
+      callbacks: {}
+      description: Retrieves a paginated list of validators on the Blackfort chain, ordered by address hash ascending unless `sort` and `order` say otherwise.
+      operationId: BlockScoutWeb.API.V2.ValidatorController.blackfort_validators_list
+      parameters:
+        - description: API key for rate limiting or for sensitive endpoints
+          in: query
+          name: apikey
+          required: false
+          schema:
+            type: string
+            x-struct:
+            x-validate:
+        - description: Secret key for getting access to restricted resources
+          in: query
+          name: key
+          required: false
+          schema:
+            type: string
+            x-struct:
+            x-validate:
+        - description: |
+            Sort results by:
+            * address_hash - Sort by address hash
+            Should be used together with `order` parameter.
+          in: query
+          name: sort
+          required: false
+          schema:
+            enum:
+              - address_hash
+            type: string
+            x-struct:
+            x-validate:
+        - description: |
+            Sort order:
+            * asc - Ascending order
+            * desc - Descending order
+            Should be used together with `sort` parameter.
+          in: query
+          name: order
+          required: false
+          schema:
+            enum:
+              - asc
+              - desc
+            type: string
+            x-struct:
+            x-validate:
+        - description: Cursor field — validator address hash from the previous page's `next_page_params`.
+          in: query
+          name: address_hash
+          required: false
+          schema:
+            $ref: '#/components/schemas/AddressHash'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                additionalProperties: false
+                nullable: false
+                properties:
+                  items:
+                    items:
+                      $ref: '#/components/schemas/BlackfortValidator'
+                    nullable: false
+                    type: array
+                    x-struct:
+                    x-validate:
+                  next_page_params:
+                    additionalProperties: true
+                    example:
+                      address_hash: '0x0000000000000000000000000000000000000805'
+                    nullable: true
+                    type: object
+                    x-struct:
+                    x-validate:
+                required:
+                  - items
+                  - next_page_params
+                type: object
+                x-struct:
+                x-validate:
+          description: List of Blackfort validators.
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JsonErrorResponse'
+          description: Unprocessable Entity
+      summary: List Blackfort validators.
+      tags:
+        - blackfort
   /api/v2/tokens/{address_hash_param}/transfers:
     get:
       callbacks: {}
@@ -16352,6 +16748,44 @@ paths:
       summary: Get a paymaster by address hash
       tags:
         - account-abstraction
+  /api/v2/smart-contracts/verification/config:
+    get:
+      callbacks: {}
+      description: 'Retrieves the options the instance accepts in smart-contract verification requests: enabled verification methods, compiler and EVM versions, and license types.'
+      operationId: BlockScoutWeb.API.V2.VerificationController.config
+      parameters:
+        - description: API key for rate limiting or for sensitive endpoints
+          in: query
+          name: apikey
+          required: false
+          schema:
+            type: string
+            x-struct:
+            x-validate:
+        - description: Secret key for getting access to restricted resources
+          in: query
+          name: key
+          required: false
+          schema:
+            type: string
+            x-struct:
+            x-validate:
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SmartContractVerificationConfig'
+          description: Smart-contract verification config.
+        '422':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JsonErrorResponse'
+          description: Unprocessable Entity
+      summary: Get smart-contract verification config
+      tags:
+        - smart-contracts
   /api/v2/tokens/{address_hash_param}/holders:
     get:
       callbacks: {}
@@ -17705,4 +18139,5 @@ tags:
   - name: account-abstraction
   - name: withdrawals
   - name: advanced-filters
+  - name: blackfort
   - name: legacy
