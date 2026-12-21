@@ -597,30 +597,6 @@ paths:
         - Apay
       security:
         - ApiKeyAuth: []
-  /api/v1/apay/webhook-example:
-    post:
-      operationId: Apay_WebHookExample
-      responses:
-        "200":
-          description: A successful response.
-          schema:
-            $ref: '#/definitions/v1WebHookResponse'
-        default:
-          description: An unexpected error response.
-          schema:
-            $ref: '#/definitions/rpcStatus'
-      parameters:
-        - name: body
-          in: body
-          required: true
-          schema:
-            $ref: '#/definitions/v1WebhookRequest'
-      tags:
-        - Apay
-      security:
-        - ApaySignature: []
-        - ApayVersion: []
-        - ApayAlgorithm: []
   /api/v1/deployments/{deployment_id}:
     get:
       summary: Get detailed information about specific deployment
@@ -4482,8 +4458,6 @@ definitions:
       - balance
       - recent_actions
       - most_expensive_instances
-  v1WebHookResponse:
-    type: object
   v1WebhookEvent:
     type: object
     properties:
@@ -4552,18 +4526,6 @@ definitions:
         format: int64
         title: INDEXER_ZKSYNC_BATCHES_STATUS_RECHECK_INTERVAL
 securityDefinitions:
-  ApayAlgorithm:
-    type: apiKey
-    name: x-apay-alg
-    in: header
-  ApaySignature:
-    type: apiKey
-    name: x-apay-signature
-    in: header
-  ApayVersion:
-    type: apiKey
-    name: x-apay-version
-    in: header
   ApiKeyAuth:
     type: apiKey
     name: x-api-key
