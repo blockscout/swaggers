@@ -4459,7 +4459,6 @@ components:
             - solidity
             - vyper
             - yul
-            - scilla
             - stylus_rust
             - geas
           nullable: true
@@ -7613,7 +7612,6 @@ paths:
             * ERC-404 - Hybrid fungible/non-fungible tokens
             * ERC-8056 - Fungible tokens with a scaled UI amount. Such a token is labelled ERC-8056 instead of ERC-20, so list both to get every fungible token
 
-
             Example: `ERC-20,ERC-721` to show both fungible and NFT transfers
           in: query
           name: type
@@ -8097,7 +8095,7 @@ paths:
             type: string
             x-struct:
             x-validate:
-        - description: 'Comma-separated list of transaction types to include. Allowed values: `COIN_TRANSFER`, `CONTRACT_INTERACTION`, `CONTRACT_CREATION`, `ERC-20`, `ERC-404`, `ERC-721`, `ERC-1155`, `ERC-7984`, `ERC-8056` (plus `ZRC-2` on Zilliqa). Values are matched case-insensitively; unknown entries are silently dropped.'
+        - description: 'Comma-separated list of transaction types to include. Allowed values: `COIN_TRANSFER`, `CONTRACT_INTERACTION`, `CONTRACT_CREATION`, `ERC-20`, `ERC-404`, `ERC-721`, `ERC-1155`, `ERC-7984`, `ERC-8056`. Values are matched case-insensitively; unknown entries are silently dropped.'
           example: COIN_TRANSFER,ERC-20
           in: query
           name: transaction_types
@@ -11416,7 +11414,6 @@ paths:
             * ERC-404 - Hybrid fungible/non-fungible tokens
             * ERC-8056 - Fungible tokens with a scaled UI amount. Such a token is labelled ERC-8056 instead of ERC-20, so list both to get every fungible token
 
-
             Example: `ERC-20,ERC-721` to show both fungible and NFT transfers
           in: query
           name: type
@@ -14385,7 +14382,6 @@ paths:
             * ERC-404 - Hybrid fungible/non-fungible tokens
             * ERC-8056 - Fungible tokens with a scaled UI amount. Such a token is labelled ERC-8056 instead of ERC-20, so list both to get every fungible token
 
-
             Example: `ERC-20,ERC-721` to show both fungible and NFT transfers
           in: query
           name: type
@@ -14592,7 +14588,6 @@ paths:
             * ERC-1155 - Multi-token standard
             * ERC-404 - Hybrid fungible/non-fungible tokens
             * ERC-8056 - Fungible tokens with a scaled UI amount. Such a token is labelled ERC-8056 instead of ERC-20, so list both to get every fungible token
-
 
             Example: `ERC-20,ERC-721` to show both fungible and NFT transfers
           in: query
@@ -17116,7 +17111,7 @@ paths:
             type: string
             x-struct:
             x-validate:
-        - description: 'Comma-separated list of transaction types to include. Allowed values: `COIN_TRANSFER`, `CONTRACT_INTERACTION`, `CONTRACT_CREATION`, `ERC-20`, `ERC-404`, `ERC-721`, `ERC-1155`, `ERC-7984`, `ERC-8056` (plus `ZRC-2` on Zilliqa). Values are matched case-insensitively; unknown entries are silently dropped.'
+        - description: 'Comma-separated list of transaction types to include. Allowed values: `COIN_TRANSFER`, `CONTRACT_INTERACTION`, `CONTRACT_CREATION`, `ERC-20`, `ERC-404`, `ERC-721`, `ERC-1155`, `ERC-7984`, `ERC-8056`. Values are matched case-insensitively; unknown entries are silently dropped.'
           example: COIN_TRANSFER,ERC-20
           in: query
           name: transaction_types
@@ -18010,7 +18005,6 @@ paths:
             * ERC-1155 - Multi-token standard
             * ERC-404 - Hybrid fungible/non-fungible tokens
             * ERC-8056 - Fungible tokens with a scaled UI amount. Such a token is labelled ERC-8056 instead of ERC-20, so list both to get every fungible token
-
 
             Example: `ERC-20,ERC-721` to show both fungible and NFT transfers
           in: query

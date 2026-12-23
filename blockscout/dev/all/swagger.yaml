@@ -5079,7 +5079,6 @@ components:
             - solidity
             - vyper
             - yul
-            - scilla
             - stylus_rust
             - geas
           nullable: true
@@ -9767,72 +9766,6 @@ components:
       type: object
       x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.Scroll.Batch
       x-validate: null
-    ZilliqaStakerDetailed:
-      additionalProperties: false
-      description: Zilliqa Staker struct.
-      properties:
-        added_at_block_number:
-          nullable: false
-          type: integer
-          x-struct: null
-          x-validate: null
-        balance:
-          $ref: '#/components/schemas/IntegerString'
-        bls_public_key:
-          $ref: '#/components/schemas/HexData'
-        control_address:
-          $ref: '#/components/schemas/AddressNullable'
-        index:
-          nullable: false
-          type: integer
-          x-struct: null
-          x-validate: null
-        peer_id:
-          $ref: '#/components/schemas/HexDataNullable'
-        reward_address:
-          $ref: '#/components/schemas/AddressNullable'
-        signing_address:
-          $ref: '#/components/schemas/AddressNullable'
-        stake_updated_at_block_number:
-          nullable: false
-          type: integer
-          x-struct: null
-          x-validate: null
-      required:
-        - balance
-        - bls_public_key
-        - index
-        - peer_id
-        - control_address
-        - reward_address
-        - signing_address
-        - added_at_block_number
-        - stake_updated_at_block_number
-      title: ZilliqaStakerDetailed
-      type: object
-      x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.Zilliqa.Staker
-      x-validate: null
-    ZilliqaStaker:
-      additionalProperties: false
-      description: Zilliqa Staker struct.
-      properties:
-        balance:
-          $ref: '#/components/schemas/IntegerString'
-        bls_public_key:
-          $ref: '#/components/schemas/HexData'
-        index:
-          nullable: false
-          type: integer
-          x-struct: null
-          x-validate: null
-      required:
-        - balance
-        - bls_public_key
-        - index
-      title: ZilliqaStaker
-      type: object
-      x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.Zilliqa.Staker
-      x-validate: null
     ZkSync.Batch:
       additionalProperties: false
       description: ZkSync rollup batch - a group of rollup blocks settled together on the parent chain - with the corresponding parent-chain lifecycle data.
@@ -10626,7 +10559,6 @@ paths:
             * ERC-404 - Hybrid fungible/non-fungible tokens
             * ERC-8056 - Fungible tokens with a scaled UI amount. Such a token is labelled ERC-8056 instead of ERC-20, so list both to get every fungible token
 
-
             Example: `ERC-20,ERC-721` to show both fungible and NFT transfers
           in: query
           name: type
@@ -11110,7 +11042,7 @@ paths:
             type: string
             x-struct: null
             x-validate: null
-        - description: 'Comma-separated list of transaction types to include. Allowed values: `COIN_TRANSFER`, `CONTRACT_INTERACTION`, `CONTRACT_CREATION`, `ERC-20`, `ERC-404`, `ERC-721`, `ERC-1155`, `ERC-7984`, `ERC-8056` (plus `ZRC-2` on Zilliqa). Values are matched case-insensitively; unknown entries are silently dropped.'
+        - description: 'Comma-separated list of transaction types to include. Allowed values: `COIN_TRANSFER`, `CONTRACT_INTERACTION`, `CONTRACT_CREATION`, `ERC-20`, `ERC-404`, `ERC-721`, `ERC-1155`, `ERC-7984`, `ERC-8056`. Values are matched case-insensitively; unknown entries are silently dropped.'
           example: COIN_TRANSFER,ERC-20
           in: query
           name: transaction_types
@@ -14742,7 +14674,6 @@ paths:
             * ERC-404 - Hybrid fungible/non-fungible tokens
             * ERC-8056 - Fungible tokens with a scaled UI amount. Such a token is labelled ERC-8056 instead of ERC-20, so list both to get every fungible token
 
-
             Example: `ERC-20,ERC-721` to show both fungible and NFT transfers
           in: query
           name: type
@@ -18151,7 +18082,6 @@ paths:
             * ERC-404 - Hybrid fungible/non-fungible tokens
             * ERC-8056 - Fungible tokens with a scaled UI amount. Such a token is labelled ERC-8056 instead of ERC-20, so list both to get every fungible token
 
-
             Example: `ERC-20,ERC-721` to show both fungible and NFT transfers
           in: query
           name: type
@@ -18358,7 +18288,6 @@ paths:
             * ERC-1155 - Multi-token standard
             * ERC-404 - Hybrid fungible/non-fungible tokens
             * ERC-8056 - Fungible tokens with a scaled UI amount. Such a token is labelled ERC-8056 instead of ERC-20, so list both to get every fungible token
-
 
             Example: `ERC-20,ERC-721` to show both fungible and NFT transfers
           in: query
@@ -21170,7 +21099,7 @@ paths:
             type: string
             x-struct: null
             x-validate: null
-        - description: 'Comma-separated list of transaction types to include. Allowed values: `COIN_TRANSFER`, `CONTRACT_INTERACTION`, `CONTRACT_CREATION`, `ERC-20`, `ERC-404`, `ERC-721`, `ERC-1155`, `ERC-7984`, `ERC-8056` (plus `ZRC-2` on Zilliqa). Values are matched case-insensitively; unknown entries are silently dropped.'
+        - description: 'Comma-separated list of transaction types to include. Allowed values: `COIN_TRANSFER`, `CONTRACT_INTERACTION`, `CONTRACT_CREATION`, `ERC-20`, `ERC-404`, `ERC-721`, `ERC-1155`, `ERC-7984`, `ERC-8056`. Values are matched case-insensitively; unknown entries are silently dropped.'
           example: COIN_TRANSFER,ERC-20
           in: query
           name: transaction_types
@@ -22064,7 +21993,6 @@ paths:
             * ERC-1155 - Multi-token standard
             * ERC-404 - Hybrid fungible/non-fungible tokens
             * ERC-8056 - Fungible tokens with a scaled UI amount. Such a token is labelled ERC-8056 instead of ERC-20, so list both to get every fungible token
-
 
             Example: `ERC-20,ERC-721` to show both fungible and NFT transfers
           in: query
@@ -24805,167 +24733,6 @@ paths:
       summary: List transactions executed on a specific execution node
       tags:
         - transactions
-  /api/v2/validators/zilliqa/{bls_public_key}:
-    get:
-      callbacks: {}
-      description: Retrieves Zilliqa validator detailed info by the given BLS public key.
-      operationId: BlockScoutWeb.API.V2.ValidatorController.zilliqa_validator
-      parameters:
-        - in: path
-          name: bls_public_key
-          required: true
-          schema:
-            $ref: '#/components/schemas/HexData'
-        - description: API key for rate limiting or for sensitive endpoints
-          in: query
-          name: apikey
-          required: false
-          schema:
-            type: string
-            x-struct: null
-            x-validate: null
-        - description: Secret key for getting access to restricted resources
-          in: query
-          name: key
-          required: false
-          schema:
-            type: string
-            x-struct: null
-            x-validate: null
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ZilliqaStakerDetailed'
-          description: Validator detailed info.
-        '400':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/BadRequestResponse'
-          description: Bad Request
-        '404':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/NotFoundResponse'
-          description: Not Found
-        '422':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/JsonErrorResponse'
-          description: Unprocessable Entity
-      summary: Zilliqa validator by its BLS public key.
-      tags:
-        - zilliqa
-  /api/v2/validators/zilliqa:
-    get:
-      callbacks: {}
-      description: Retrieves the list of Zilliqa validators.
-      operationId: BlockScoutWeb.API.V2.ValidatorController.zilliqa_validators_list
-      parameters:
-        - description: API key for rate limiting or for sensitive endpoints
-          in: query
-          name: apikey
-          required: false
-          schema:
-            type: string
-            x-struct: null
-            x-validate: null
-        - description: Secret key for getting access to restricted resources
-          in: query
-          name: key
-          required: false
-          schema:
-            type: string
-            x-struct: null
-            x-validate: null
-        - description: Number of items per page
-          in: query
-          name: items_count
-          required: false
-          schema:
-            minimum: 1
-            type: integer
-            x-struct: null
-            x-validate: null
-        - description: Item index for paging
-          in: query
-          name: index
-          required: false
-          schema:
-            type: integer
-            x-struct: null
-            x-validate: null
-        - description: |
-            Sort results by:
-            * index - Sort by validator index
-            Should be used together with `order` parameter.
-          in: query
-          name: sort
-          required: false
-          schema:
-            enum:
-              - index
-            type: string
-            x-struct: null
-            x-validate: null
-        - description: |
-            Sort order:
-            * asc - Ascending order
-            * desc - Descending order
-            Should be used together with `sort` parameter.
-          in: query
-          name: order
-          required: false
-          schema:
-            enum:
-              - asc
-              - desc
-            type: string
-            x-struct: null
-            x-validate: null
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                additionalProperties: false
-                nullable: false
-                properties:
-                  items:
-                    items:
-                      $ref: '#/components/schemas/ZilliqaStaker'
-                    nullable: false
-                    type: array
-                    x-struct: null
-                    x-validate: null
-                  next_page_params:
-                    additionalProperties: true
-                    example:
-                      index: 55
-                    nullable: true
-                    type: object
-                    x-struct: null
-                    x-validate: null
-                required:
-                  - items
-                  - next_page_params
-                type: object
-                x-struct: null
-                x-validate: null
-          description: List of validators.
-        '422':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/JsonErrorResponse'
-          description: Unprocessable Entity
-      summary: Zilliqa validators list.
-      tags:
-        - zilliqa
   /api/v2/transactions/zksync-batch/{batch_number_param}:
     get:
       callbacks: {}
@@ -25358,5 +25125,4 @@ tags:
   - name: scroll
   - name: shibarium
   - name: stability
-  - name: zilliqa
   - name: zksync
