@@ -15037,6 +15037,10 @@ paths:
             application/json:
               schema:
                 properties:
+                  advanced_filters_async_enabled:
+                    type: boolean
+                    x-struct:
+                    x-validate:
                   async_enabled:
                     type: boolean
                     x-struct:
@@ -17117,7 +17121,7 @@ paths:
   /api/v2/advanced-filters/csv:
     get:
       callbacks: {}
-      description: Streams the items matching the advanced filter criteria as a CSV file. When asynchronous CSV export is enabled on the deployment, returns `202 Accepted` with a `request_id` that can be polled via `/api/v2/csv-exports/{request_id}`; otherwise the CSV body is streamed inline.
+      description: Streams the items matching the advanced filter criteria as a CSV file. When CSV export storage is configured on the deployment (the default for advanced filters), returns `202 Accepted` with a `request_id` that can be polled via `/api/v2/csv-exports/{request_id}`; otherwise the CSV body is streamed inline.
       operationId: BlockScoutWeb.API.V2.AdvancedFilterController.list_csv
       parameters:
         - description: API key for rate limiting or for sensitive endpoints
