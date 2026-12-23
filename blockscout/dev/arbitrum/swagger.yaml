@@ -3219,8 +3219,9 @@ components:
           x-struct:
           x-validate:
         nonce:
+          description: Sender nonce. Null for OP Stack post-exec transactions, which have no nonce.
           minimum: 0
-          nullable: false
+          nullable: true
           type: integer
           x-struct:
           x-validate:
@@ -4254,8 +4255,9 @@ components:
           x-struct:
           x-validate:
         nonce:
+          description: Sender nonce. Null for OP Stack post-exec transactions, which have no nonce.
           minimum: 0
-          nullable: false
+          nullable: true
           type: integer
           x-struct:
           x-validate:
