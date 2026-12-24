@@ -9131,6 +9131,7 @@ components:
             - Ready for relay
             - Proven
             - Relayed
+            - Void
           nullable: false
           type: string
           x-struct: null
