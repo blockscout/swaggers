@@ -17122,7 +17122,7 @@ paths:
   /api/v2/stats/charts/market:
     get:
       callbacks: {}
-      description: Retrieves time series data of market information (daily closing price, market cap) for rendering charts.
+      description: Retrieves time series data of market information (daily closing price, market cap) for rendering charts. Market cap refers to the secondary coin if the instance is configured so.
       operationId: BlockScoutWeb.API.V2.StatsController.market_chart
       parameters:
         - description: API key for rate limiting or for sensitive endpoints
