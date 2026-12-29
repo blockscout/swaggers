@@ -2315,11 +2315,19 @@ components:
           x-struct:
           x-validate:
         internal_transactions_count:
+          description: Number of internal transactions of the address, including zero-value calls.
           nullable: false
           type: integer
           x-struct:
           x-validate:
         logs_count:
+          nullable: false
+          type: integer
+          x-struct:
+          x-validate:
+        non_zero_value_internal_transactions_count:
+          description: Number of internal transactions of the address, excluding zero-value calls.
+          minimum: 0
           nullable: false
           type: integer
           x-struct:
@@ -4790,7 +4798,7 @@ components:
           x-struct:
           x-validate:
         internal_transactions_count:
-          description: Number of internal transactions in this block; null when the count is unavailable.
+          description: Number of internal transactions in this block; null when the count is unavailable (in the list of blocks, or when the storage of internal transactions is disabled).
           minimum: 0
           nullable: true
           type: integer
@@ -4806,6 +4814,13 @@ components:
           allOf:
             - $ref: '#/components/schemas/Address'
           description: Address credited with the block — the miner on PoW chains, the fee recipient / proposer on PoS chains, and the sequencer on rollups.
+          x-struct:
+          x-validate:
+        non_zero_value_internal_transactions_count:
+          description: Number of internal transactions in this block, excluding zero-value calls; null when the count is unavailable (in the list of blocks, or when the storage of internal transactions is disabled).
+          minimum: 0
+          nullable: true
+          type: integer
           x-struct:
           x-validate:
         nonce:
@@ -5049,6 +5064,7 @@ components:
         - timestamp
         - transactions_count
         - internal_transactions_count
+        - non_zero_value_internal_transactions_count
         - miner
         - size
         - hash
@@ -5889,7 +5905,7 @@ components:
           x-struct:
           x-validate:
         internal_transactions_count:
-          description: Number of internal transactions in this block; null when the count is unavailable.
+          description: Number of internal transactions in this block; null when the count is unavailable (in the list of blocks, or when the storage of internal transactions is disabled).
           minimum: 0
           nullable: true
           type: integer
@@ -5905,6 +5921,13 @@ components:
           allOf:
             - $ref: '#/components/schemas/Address'
           description: Address credited with the block — the miner on PoW chains, the fee recipient / proposer on PoS chains, and the sequencer on rollups.
+          x-struct:
+          x-validate:
+        non_zero_value_internal_transactions_count:
+          description: Number of internal transactions in this block, excluding zero-value calls; null when the count is unavailable (in the list of blocks, or when the storage of internal transactions is disabled).
+          minimum: 0
+          nullable: true
+          type: integer
           x-struct:
           x-validate:
         nonce:
@@ -6144,6 +6167,7 @@ components:
         - timestamp
         - transactions_count
         - internal_transactions_count
+        - non_zero_value_internal_transactions_count
         - miner
         - size
         - hash
@@ -16615,7 +16639,7 @@ paths:
   /api/v2/addresses/{address_hash_param}/tabs-counters:
     get:
       callbacks: {}
-      description: Retrieves counters for various address-related entities (max counter value is 51).
+      description: Retrieves counters for various address-related entities (max counter value is 51). `internal_transactions_count` covers all internal transactions, `non_zero_value_internal_transactions_count` leaves out zero-value calls, matching the internal transactions list requested with `include_zero_value=false`.
       operationId: BlockScoutWeb.API.V2.AddressController.tabs_counters
       parameters:
         - description: Address hash in the path
