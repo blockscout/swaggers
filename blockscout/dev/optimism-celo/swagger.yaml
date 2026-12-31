@@ -173,6 +173,91 @@ components:
       type: object
       x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.ErrorResponses.NotImplementedResponse
       x-validate:
+    DecodedRevertReason:
+      additionalProperties: false
+      properties:
+        abi:
+          allOf:
+            - $ref: '#/components/schemas/ABIItem'
+          nullable: true
+          x-struct:
+          x-validate:
+        method_call:
+          nullable: true
+          type: string
+          x-struct:
+          x-validate:
+        method_id:
+          nullable: true
+          type: string
+          x-struct:
+          x-validate:
+        parameters:
+          items:
+            additionalProperties: false
+            nullable: false
+            properties:
+              name:
+                nullable: false
+                type: string
+                x-struct:
+                x-validate:
+              type:
+                nullable: false
+                type: string
+                x-struct:
+                x-validate:
+              value:
+                anyOf:
+                  - type: object
+                    x-struct:
+                    x-validate:
+                  - items:
+                      anyOf:
+                        - type: object
+                          x-struct:
+                          x-validate:
+                        - items:
+                            type: string
+                            x-struct:
+                            x-validate:
+                          type: array
+                          x-struct:
+                          x-validate:
+                        - type: string
+                          x-struct:
+                          x-validate:
+                      x-struct:
+                      x-validate:
+                    type: array
+                    x-struct:
+                    x-validate:
+                  - type: string
+                    x-struct:
+                    x-validate:
+                nullable: false
+                x-struct:
+                x-validate:
+            type: object
+            x-struct:
+            x-validate:
+          type: array
+          x-struct:
+          x-validate:
+        raw_data:
+          type: string
+          x-struct:
+          x-validate:
+      required:
+        - raw_data
+        - method_id
+        - method_call
+        - parameters
+        - abi
+      title: DecodedRevertReason
+      type: object
+      x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.General.DecodedRevertReason
+      x-validate:
     OptimismOutputRoot:
       additionalProperties: false
       description: Optimism Output Root struct.
@@ -1259,6 +1344,36 @@ components:
       title: StatsMarketChartDataPoint
       type: object
       x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.Stats.MarketChartDataPoint
+      x-validate:
+    ABIParameter:
+      properties:
+        components:
+          items:
+            $ref: '#/components/schemas/ABIParameter'
+          type: array
+          x-struct:
+          x-validate:
+        indexed:
+          type: boolean
+          x-struct:
+          x-validate:
+        internalType:
+          type: string
+          x-struct:
+          x-validate:
+        name:
+          type: string
+          x-struct:
+          x-validate:
+        type:
+          type: string
+          x-struct:
+          x-validate:
+      required:
+        - type
+      title: ABIParameter
+      type: object
+      x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.General.ABIParameter
       x-validate:
     SearchResultTacOperation:
       additionalProperties: false
@@ -3056,6 +3171,12 @@ components:
       additionalProperties: false
       nullable: false
       properties:
+        abi:
+          allOf:
+            - $ref: '#/components/schemas/ABIItem'
+          nullable: true
+          x-struct:
+          x-validate:
         method_call:
           nullable: true
           type: string
@@ -3122,6 +3243,7 @@ components:
         - method_id
         - method_call
         - parameters
+        - abi
       title: DecodedInput
       type: object
       x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.General.DecodedInput
@@ -3149,8 +3271,9 @@ components:
       nullable: false
       properties:
         abi:
+          allOf:
+            - $ref: '#/components/schemas/ABIItem'
           nullable: true
-          type: object
           x-struct:
           x-validate:
         method_call:
@@ -3230,6 +3353,7 @@ components:
         - method_id
         - method_call
         - parameters
+        - abi
       title: DecodedLogInput
       type: object
       x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.General.DecodedLogInput
@@ -3386,7 +3510,7 @@ components:
         revert_reason:
           nullable: true
           oneOf:
-            - $ref: '#/components/schemas/DecodedInput'
+            - $ref: '#/components/schemas/DecodedRevertReason'
             - additionalProperties: false
               nullable: false
               properties:
@@ -4338,7 +4462,7 @@ components:
         revert_reason:
           nullable: true
           oneOf:
-            - $ref: '#/components/schemas/DecodedInput'
+            - $ref: '#/components/schemas/DecodedRevertReason'
             - additionalProperties: false
               nullable: false
               properties:
@@ -5746,6 +5870,34 @@ components:
       title: TotalERC721
       type: object
       x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.TokenTransfer.TotalERC721
+      x-validate:
+    ABIItem:
+      properties:
+        inputs:
+          items:
+            $ref: '#/components/schemas/ABIParameter'
+          type: array
+          x-struct:
+          x-validate:
+        name:
+          type: string
+          x-struct:
+          x-validate:
+        type:
+          enum:
+            - function
+            - error
+            - event
+          type: string
+          x-struct:
+          x-validate:
+      required:
+        - type
+        - name
+        - inputs
+      title: ABIItem
+      type: object
+      x-struct: Elixir.BlockScoutWeb.Schemas.API.V2.General.ABIItem
       x-validate:
     StatsGasPricesDetailed:
       additionalProperties: false
